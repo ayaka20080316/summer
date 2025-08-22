@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>NIOI RESCUE — 匂い・体臭ケア</title>
+  <meta name="description" content="匂い・体臭に悩む人を救う。セルフチェック・すぐできる対策・匿名相談・受診ガイドを、スタイリッシュに提供。" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Root / Reset ---------- */
+    :root{
+      --bg:#071226;
+      --panel:#0e1a2b;
+      --glass: rgba(255,255,255,0.03);
+      --muted:#9fb6d6;
+      --text:#e9f4ff;
+      --accent1:#38bdf8;
+      --accent2:#7c3aed;
+      --ok:#22c55e;
+      --warn:#f59e0b;
+      --err:#ef4444;
+      --radius:16px;
+      --maxw:1200px;
+      --gap:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Noto Sans JP',system-ui,-apple-system,Segoe UI,Roboto,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;
+      background:
+        radial-gradient(800px 400px at 90% -10%, #0ea5e91a, transparent),
+        radial-gradient(700px 300px at -10% 20%, #7c3aed14, transparent),
+        var(--bg);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      line-height:1.6;
+      scroll-behavior:smooth;
+    }
+    a{color:var(--accent1); text-decoration:none}
+    a:hover{text-decoration:underline}
+    img{max-width:100%; display:block}
+    .wrap{max-width:var(--maxw); margin-inline:auto; padding-inline:20px}
+
+    /* ---------- Header ---------- */
+    .skip{position:absolute; left:8px; top:8px; background:#fff; color:#071226; padding:6px 10px; border-radius:6px; font-weight:700; transform:translateY(-120%); transition:transform .18s}
+    .skip:focus{transform:none; outline:3px solid rgba(56,189,248,.18)}
+    header{position:sticky; top:0; z-index:60; backdrop-filter: blur(8px) saturate(1.1); border-bottom:1px solid rgba(255,255,255,0.03); background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.4))}
+    .nav{height:72px; display:flex; align-items:center; justify-content:space-between}
+    .brand{display:flex; gap:12px; align-items:center}
+    .logo{width:46px; height:46px; border-radius:12px; background:conic-gradient(from 200deg,var(--accent2),var(--accent1)); box-shadow:0 8px 30px rgba(0,0,0,.6)}
+    .brand h1{margin:0; font-size:18px; letter-spacing:.03em}
+    .tagline{font-size:12px; color:var(--muted)}
+    nav .links{display:flex; gap:10px; align-items:center}
+    nav a{padding:8px 10px; font-weight:700; color:var(--text)}
+    .btn{display:inline-flex; align-items:center; gap:8px; padding:10px 14px; border-radius:10px; font-weight:800; background:transparent; border:1px solid rgba(255,255,255,0.04); color:var(--text)}
+    .btn.primary{background:linear-gradient(90deg,var(--accent1),var(--accent2)); color:#06223a; border:none}
+    .btn.ghost{background:transparent}
+    .theme-toggle{background:transparent; border:1px solid rgba(255,255,255,0.03); padding:8px 10px; border-radius:8px; cursor:pointer}
+
+    /* ---------- Hero ---------- */
+    .hero{padding:84px 0 46px; position:relative; overflow:hidden}
+    .hero::after{content:""; position:absolute; inset:-20% -10% auto auto; width:55vmin; aspect-ratio:1/1; border-radius:50%; background:radial-gradient(closest-side,#38bdf833,transparent 70%); filter:blur(20px); pointer-events:none}
+    .hero-grid{display:grid; grid-template-columns:1.2fr 1fr; gap:28px; align-items:center}
+    .badge{display:inline-block; padding:6px 10px; background:rgba(56,189,248,0.12); color:var(--accent1); border-radius:999px; font-weight:800; font-size:13px}
+    h2{font-size:clamp(26px,4vw,44px); line-height:1.1; margin:12px 0}
+    .grad{background:linear-gradient(90deg,var(--accent1),var(--accent2)); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .lead{color:var(--muted); max-width:56ch; margin:12px 0}
+    .hero-actions{display:flex; gap:12px; margin-top:14px}
+    .panel{background:linear-gradient(180deg,var(--panel), rgba(14,23,43,0.92)); padding:22px; border-radius:16px; border:1px solid rgba(255,255,255,0.03)}
+    .checklist{display:grid; grid-template-columns:1fr 1fr; gap:10px 16px; margin-top:12px}
+    .check{display:flex; align-items:flex-start; gap:10px; color:var(--muted)}
+    .check i{width:22px; height:22px; border-radius:50%; background:var(--accent1); color:#042737; display:grid; place-items:center; font-weight:900; font-size:14px}
+
+    /* ---------- Sections ---------- */
+    section{padding:64px 0}
+    .sec-head{display:flex; align-items:end; justify-content:space-between; margin-bottom:18px; gap:16px}
+    .sec-head h3{font-size:26px; margin:0}
+    .muted{color:var(--muted)}
+    .card-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:var(--gap)}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); border-radius:14px; padding:18px; box-shadow:0 10px 30px rgba(0,0,0,.3)}
+    .card h4{margin:0 0 8px}
+    .tag{display:inline-block; padding:6px 10px; border-radius:999px; background:rgba(255,255,255,0.03); color:var(--muted); font-size:12px; margin-right:6px}
+
+    /* Steps */
+    .steps{display:grid; grid-template-columns:repeat(4,1fr); gap:14px}
+    .step{padding:16px; border-radius:12px; border:1px dashed rgba(255,255,255,0.03); background:transparent}
+
+    /* Self-check form */
+    .check-form{display:grid; grid-template-columns:repeat(3,1fr); gap:12px}
+    .check-form label{display:flex; gap:10px; align-items:flex-start; color:var(--muted)}
+    .controls{margin-top:16px; display:flex; gap:10px; align-items:center}
+    .result{margin-top:14px; padding:14px; border-radius:12px; border:1px solid rgba(255,255,255,0.03); background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent); color:var(--muted)}
+
+    /* FAQ */
+    details{background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005)); border:1px solid rgba(255,255,255,0.03); border-radius:12px; padding:12px; margin-bottom:10px}
+    summary{cursor:pointer; font-weight:800}
+
+    /* Contact */
+    .form-grid{display:grid; grid-template-columns:1fr 1fr; gap:14px}
+    .form-grid .full{grid-column:1/-1}
+    input,select,textarea{width:100%; padding:12px 14px; border-radius:10px; border:1px solid rgba(255,255,255,0.03); background:transparent; color:var(--text)}
+    textarea{min-height:120px; resize:vertical}
+    .form-actions{display:flex; gap:10px; align-items:center}
+
+    /* Footer */
+    footer{background:#050814; padding:28px 0; border-top:1px solid rgba(255,255,255,0.02)}
+    .foot-grid{display:grid; grid-template-columns:2fr 1fr 1fr; gap:12px}
+    .copyright{margin-top:16px; color:var(--muted); font-size:13px}
+
+    /* Toast & to-top */
+    .toast{position:fixed; right:18px; bottom:18px; background:var(--panel); color:var(--text); border-radius:12px; padding:12px 14px; border:1px solid rgba(255,255,255,0.03); box-shadow:0 14px 40px rgba(0,0,0,.5); opacity:0; transform:translateY(10px); transition:.25s; z-index:80}
+    .toast.show{opacity:1; transform:none}
+    .to-top{position:fixed; right:18px; bottom:18px; display:none; z-index:70}
+    .to-top.show{display:inline-flex}
+
+    /* Reveal animation */
+    .reveal{opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease}
+    .reveal.show{opacity:1; transform:none}
+
+    /* Responsive */
+    @media (max-width:1080px){
+      .hero-grid{grid-template-columns:1fr}
+      .card-grid{grid-template-columns:1fr 1fr}
+      .steps{grid-template-columns:1fr 1fr}
+      .foot-grid{grid-template-columns:1fr 1fr}
+      .check-form{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width:640px){
+      .card-grid{grid-template-columns:1fr}
+      .steps{grid-template-columns:1fr}
+      .form-grid{grid-template-columns:1fr}
+      nav .links a.cta{display:none}
+      .check-form{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <a href="#main" class="skip">メインコンテンツへスキップ</a>
+
+  <header class="wrap nav" role="banner" aria-label="サイトヘッダー">
+    <div style="display:flex;align-items:center;gap:12px">
+      <div class="logo" aria-hidden="true"></div>
+      <div>
+        <h1 style="margin:0;font-size:18px">NIOI RESCUE</h1>
+        <div class="tagline" style="font-size:12px;color:var(--muted)">匂いの不安を、科学と実践で解消する</div>
+      </div>
+    </div>
+
+    <nav class="links" role="navigation" aria-label="メインナビ">
+      <a href="#tips">対策</a>
+      <a href="#check">セルフチェック</a>
+      <a href="#faq">Q&A</a>
+      <a class="btn primary" href="#contact">匿名で相談</a>
+      <button id="themeToggle" class="theme-toggle" title="テーマ切替">🌗</button>
+    </nav>
+  </header>
+
+  <main id="main" class="wrap" role="main">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-grid">
+        <div class="reveal">
+          <span class="badge">匿名相談OK</span>
+          <h2>匂いの不安、ここで終わりにしよう。<span class="grad">科学 × やさしさ</span></h2>
+          <p class="lead">体臭・口臭・加齢臭・汗・デリケートゾーンまで。原因とすぐできる対策を分かりやすく整理しています。</p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#check">60秒セルフチェック</a>
+            <a class="btn ghost" href="#tips">すぐできる対策</a>
+          </div>
+          <p class="muted" style="margin-top:10px;font-size:13px">※医療情報は代替ではありません。症状が強い場合は受診ください。</p>
+        </div>
+
+        <aside class="panel reveal" aria-label="よくあるお悩み">
+          <strong>よくあるお悩み</strong>
+          <div class="checklist">
+            <div class="check"><i>✓</i> 服や髪に汗のニオイが残る</div>
+            <div class="check"><i>✓</i> 夕方の口臭・朝のねばつき</div>
+            <div class="check"><i>✓</i> 年齢とともにニオイが変化</div>
+            <div class="check"><i>✓</i> デリケートゾーンのムレ</div>
+            <div class="check"><i>✓</i> 靴や枕のニオイが気になる</div>
+            <div class="check"><i>✓</i> 周囲の視線が不安</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- TIPS -->
+    <section id="tips" class="reveal">
+      <div class="sec-head">
+        <h3>タイプ別：原因と今日からの対策</h3>
+        <div class="muted">生活習慣 × スキンケア × 医療の視点</div>
+      </div>
+
+      <div class="card-grid">
+        <article class="card reveal">
+          <h4>汗のニオイ（ワキガ含む）</h4>
+          <p class="muted">汗自体は無臭。皮膚常在菌が汗や皮脂を分解するとニオイに。アポクリン由来なら医療相談も。</p>
+          <ul class="muted" style="margin-top:12px">
+            <li>通気性の良い素材を選ぶ</li>
+            <li>衣類はこまめに交換・洗濯</li>
+            <li>必要時は皮膚科で治療相談</li>
+          </ul>
+          <div style="margin-top:12px"><span class="tag">デオドラント</span><span class="tag">衣類ケア</span></div>
+        </article>
+
+        <article class="card reveal">
+          <h4>口臭</h4>
+          <p class="muted">舌苔・歯周病・ドライマウスが主原因。舌清掃・フロス・定期検診が重要。</p>
+          <ul class="muted" style="margin-top:12px">
+            <li>舌ブラシはやさしく1日1回</li>
+            <li>フロス/歯間ブラシを習慣化</li>
+            <li>こまめな水分補給</li>
+          </ul>
+          <div style="margin-top:12px"><span class="tag">オーラルケア</span></div>
+        </article>
+
+        <article class="card reveal">
+          <h4>加齢臭・ミドル脂臭</h4>
+          <p class="muted">皮脂の酸化や乳酸由来。枕・襟元のケアと抗酸化を意識した生活が有効。</p>
+          <ul class="muted" style="margin-top:12px">
+            <li>枕カバーを頻繁に交換</li>
+            <li>抗酸化を意識した食生活と睡眠</li>
+          </ul>
+          <div style="margin-top:12px"><span class="tag">生活習慣</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CHECK -->
+    <section id="check" class="reveal">
+      <div class="sec-head">
+        <h3>60秒セルフチェック</h3>
+        <div class="muted">目安です。心配が続く場合は医療機関へ。</div>
+      </div>
+
+      <div class="card reveal">
+        <form id="quiz" class="check-form" aria-describedby="check-note">
+          <label><input type="checkbox" data-weight="2"> 最近、ニオイが急に強くなった</label>
+          <label><input type="checkbox" data-weight="2"> 家族にワキガの人がいる</label>
+          <label><input type="checkbox" data-weight="1"> 就寝時、口呼吸・口の乾きがある</label>
+          <label><input type="checkbox" data-weight="2"> 歯ぐきの腫れ/出血がある</label>
+          <label><input type="checkbox" data-weight="1"> 服や靴にニオイが残りやすい</label>
+          <label><input type="checkbox" data-weight="1"> ストレス/睡眠不足が続く</label>
+        </form>
+
+        <div class="controls">
+          <button id="calc" class="btn primary">結果を見る</button>
+          <button id="reset" class="btn ghost">リセット</button>
+        </div>
+
+        <p id="check-note" class="muted" style="margin-top:10px">※合計点が高いほど、医療相談の優先度が上がります。</p>
+        <div id="result" class="result" role="status" aria-live="polite">チェックを入力すると、ここに結果を表示します。</div>
+      </div>
+    </section>
+
+    <!-- FLOW -->
+    <section class="reveal">
+      <div class="sec-head">
+        <h3>不安を軽くする3ステップ</h3>
+        <div class="muted">順番を決めると迷いが減ります</div>
+      </div>
+
+      <div class="steps">
+        <div class="step reveal"><strong>STEP 1</strong><h4>原因を推測する</h4><p class="muted">部位・時間帯・服薬・食習慣を記録。</p></div>
+        <div class="step reveal"><strong>STEP 2</strong><h4>セルフケア＋環境調整</h4><p class="muted">洗浄・衣類・口腔・睡眠の見直し。</p></div>
+        <div class="step reveal"><strong>STEP 3</strong><h4>必要なら専門家へ</h4><p class="muted">皮膚科・歯科・耳鼻科・婦人科など。</p></div>
+        <div class="step reveal"><strong>PLUS</strong><h4>周囲との連携</h4><p class="muted">職場や家族には「対策中」と一言共有。</p></div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="reveal">
+      <div class="sec-head">
+        <h3>Q&A</h3>
+        <div class="muted">よくある疑問に短く答えます</div>
+      </div>
+
+      <details class="reveal"><summary>強い香水でごまかしても良い？</summary><p class="muted">一時的に隠せますが、不快に感じることも。原因へのアプローチを優先しましょう。</p></details>
+      <details class="reveal"><summary>洗いすぎは逆効果？</summary><p class="muted">バリアを壊すことがあります。低刺激で優しく洗うこと。</p></details>
+      <details class="reveal"><summary>受診の目安は？</summary><p class="muted">急な変化、痛み・発熱、日常生活に支障がある場合は受診。</p></details>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="reveal">
+      <div class="sec-head">
+        <h3>匿名で相談する</h3>
+        <div class="muted">個人特定情報は書かないでください。デモ送信です。</div>
+      </div>
+
+      <div class="card">
+        <form id="contactForm" class="form-grid" action="#" method="post" onsubmit="return false;">
+          <label>お悩みの種類
+            <select id="category" name="category" required>
+              <option value="">選択してください</option>
+              <option>汗のニオイ</option>
+              <option>口臭</option>
+              <option>加齢臭</option>
+              <option>デリケートゾーン</option>
+              <option>その他</option>
+            </select>
+          </label>
+
+          <label>年代
+            <select id="age" name="age">
+              <option>20代</option><option>30代</option><option>40代</option><option>50代以上</option>
+            </select>
+          </label>
+
+          <label class="full">メール（任意）
+            <input id="email" name="email" type="email" placeholder="example@mail.com" />
+          </label>
+
+          <label class="full">ご相談内容
+            <textarea id="message" name="message" required placeholder="例：夕方になると脇のニオイが気になります…"></textarea>
+          </label>
+
+          <label class="full small"><input id="agree" type="checkbox" required> プライバシーポリシーに同意する</label>
+
+          <div class="form-actions full">
+            <button id="send" class="btn primary" type="button">送信する</button>
+            <button id="clearForm" class="btn ghost" type="reset">クリア</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="foot-grid">
+      <div>
+        <strong>NIOI RESCUE</strong>
+        <div class="muted">においの不安をやわらげる情報サイト</div>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px">
+        <a href="#tips">対策</a>
+        <a href="#check">セルフチェック</a>
+        <a href="#faq">Q&A</a>
+      </div>
+      <div style="text-align:right;color:var(--muted)">© <span id="year"></span> NIOI RESCUE</div>
+    </div>
+  </footer>
+
+  <!-- Toast & Back-to-top -->
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+  <a id="toTop" class="to-top btn" href="#main" aria-label="ページ上部へ" style="display:none">▲</a>
+
+  <script>
+    /* ---------- Utilities ---------- */
+    const $ = (sel, ctx=document) => ctx.querySelector(sel);
+    const $$ = (sel, ctx=document) => Array.from(ctx.querySelectorAll(sel));
+
+    /* ---------- Year ---------- */
+    const yearEl = $('#year'); if(yearEl) yearEl.textContent = new Date().getFullYear();
+
+    /* ---------- Theme toggle (localStorage) ---------- */
+    const themeToggle = $('#themeToggle');
+    const savedTheme = localStorage.getItem('nr-theme');
+    if(savedTheme === 'light') document.documentElement.classList.add('light-theme');
+
+    themeToggle?.addEventListener('click', () => {
+      const isLight = document.documentElement.classList.toggle('light-theme');
+      localStorage.setItem('nr-theme', isLight ? 'light' : 'dark');
+      showToast(isLight ? 'ライトテーマに切替えました' : 'ダークテーマに切替えました');
+    });
+
+    /* light theme variables (simple) */
+    (function addLightThemeCSS(){
+      const css = document.createElement('style');
+      css.textContent = `
+        .light-theme { --bg: #f6f8fc; --panel: #ffffff; --glass: rgba(2,6,23,0.02); --muted:#475569; --text:#071226; }
+      `;
+      document.head.appendChild(css);
+    })();
+
+    /* ---------- Reveal on scroll ---------- */
+    const reveals = $$('.reveal');
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){ e.target.classList.add('show'); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.12 });
+    reveals.forEach(el => io.observe(el));
+
+    /* ---------- Self-check logic ---------- */
+    const calcBtn = $('#calc'), resetBtn = $('#reset'), resultEl = $('#result');
+    calcBtn?.addEventListener('click', () => {
+      const boxes = $$('#quiz input[type="checkbox"]');
+      let score = 0;
+      boxes.forEach(b => { if(b.checked) score += Number(b.dataset.weight || 1); });
+      let level = '低', advice = 'セルフケア中心でOK。睡眠・水分・衣類ケアを見直しましょう。', color = 'var(--ok)';
+      if(score >= 5 && score <= 7){ level='中'; advice='セルフケアに加え、歯科/皮膚科の相談を検討。変化を記録しましょう。'; color='var(--warn)'; }
+      if(score >= 8){ level='高'; advice='早めの受診を推奨。急な変化や痛み・発熱があればすぐ受診を。'; color='var(--err)'; }
+      resultEl.innerHTML = `<strong>リスク：<span style="color:${color}">${level}</span></strong><br>合計点：${score} 点<br><div style="margin-top:8px;color:var(--muted)">${advice}</div>`;
+      resultEl.focus();
+    });
+    resetBtn?.addEventListener('click', () => {
+      $$('#quiz input[type="checkbox"]').forEach(b => b.checked = false);
+      resultEl.textContent = 'チェックを入力すると、ここに結果を表示します。';
+    });
+
+    /* ---------- Contact form (demo) ---------- */
+    const sendBtn = $('#send'), clearFormBtn = $('#clearForm'), contactForm = $('#contactForm');
+    sendBtn?.addEventListener('click', () => {
+      if(!$('#agree').checked){ showToast('プライバシーポリシーに同意してください'); return; }
+      const data = new FormData(contactForm);
+      // デモ処理：ここで実際の送信先 (fetch / API) を実装可能
+      console.log('デモ送信:', Object.fromEntries(data.entries()));
+      showToast('送信ありがとうございます（デモ）。確認後ご返信します。');
+      contactForm.reset();
+    });
+    clearFormBtn?.addEventListener('click', () => contactForm.reset());
+
+    /* ---------- Toast ---------- */
+    const toast = $('#toast'); let toastTimer = null;
+    function showToast(msg, ms = 2600){
+      if(!toast) return;
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), ms);
+    }
+
+    /* ---------- Back to top ---------- */
+    const toTop = $('#toTop');
+    window.addEventListener('scroll', () => {
+      if(window.scrollY > 600) { toTop.style.display = 'inline-flex'; toTop.classList.add('show'); }
+      else { toTop.style.display = 'none'; toTop.classList.remove('show'); }
+    });
+
+    /* ---------- Accessibility: skip link focus ---------- */
+    $('.skip')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const main = $('#main'); main.setAttribute('tabindex', '-1'); main.focus();
+    });
+
+    /* ---------- Small niceties: keyboard submit on contact ---------- */
+    contactForm?.addEventListener('keydown', (e) => {
+      if(e.key === 'Enter' && (e.ctrlKey || e.metaKey)){
+        sendBtn.click();
+      }
+    });
+
+    /* ---------- Defensive: avoid errors in pages without elements ---------- */
+    // (Already guarded with ?. and checks)
+  </script>
+</body>
+</html>
